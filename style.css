@@ -1,0 +1,31 @@
+:root { --ink:#eeeae6; --muted:#a9a2a8; --line:rgba(238,234,230,.18); --accent:#d8b4c8; }
+* { box-sizing: border-box; }
+html { background:#000; }
+body { margin:0; color:var(--ink);
+       font:18px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+/* Fixed background photo, anchored to the right */
+body::before { content:""; position:fixed; inset:0; z-index:-1;
+               background:#000 url("background.jpg") right -130px center / auto 100% no-repeat; }
+main { max-width:760px; margin:0 auto; padding:72px 24px 56px; text-shadow:0 0 6px #000, 0 0 2px #000; }
+.portrait { float:right; width:150px; height:auto; border-radius:4px; margin:0 0 16px 24px; }
+header { display:flow-root; }
+img { max-width:100%; }
+h1 { font-size:2.6rem; line-height:1.2; font-weight:400; margin:0 0 4px; }
+.role, .note { color:var(--muted); }
+.role { margin:0 0 20px; }
+a { color:var(--accent); text-underline-offset:3px; }
+nav a { margin-right:20px; }
+section { display:grid; grid-template-columns:150px 1fr; gap:24px;
+          border-top:1px solid var(--line); padding:32px 0; margin-top:32px; }
+section + section { margin-top:0; }
+h2 { margin:4px 0 0; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+h3 { margin:0 0 4px; font-size:1.1rem; line-height:1.4; }
+p { margin:0 0 12px; }
+.item { margin-bottom:22px; }
+footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:20px; }
+@media (max-width:600px) {
+  body::before { opacity:.45; }
+  section { grid-template-columns:1fr; gap:10px; }
+  main { padding-top:40px; }
+  .portrait { float:none; display:block; margin:0 0 20px; width:120px; }
+}
